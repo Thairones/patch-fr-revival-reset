@@ -2,7 +2,9 @@
 
 Traduction française non officielle (非公式ファン翻訳) de *REVIVAL RESET*, le visual novel de 楽想目 (Rakusomoku), vendu en japonais sur [Steam](https://store.steampowered.com/app/558010/).
 
-Toute l'histoire est traduite, avec les accents, ainsi que les textes dessinés dans les images. Il faut posséder le jeu cependant.
+Toute l'histoire est traduite, avec les accents, ainsi que les textes dessinés dans les images. Il faut posséder le jeu : ce dépôt ne le contient pas.
+
+> Cette page et les notes du patch ne racontent rien de l'histoire.
 
 ## Installation
 
@@ -32,10 +34,24 @@ Quand tu verras le générique, ouvre `AIDE-APRES-LE-GENERIQUE.txt`, dans le zip
 
 ## Ce qui reste en japonais
 
-- les fenêtres « sauvegarder ? » et « charger ? » du moteur, parfois illisibles si Windows n'est pas réglé en japonais (Oui = confirmer) ; celles pour quitter sont en anglais ;
+- les messages d'erreur du moteur ; les fenêtres pour quitter sont en anglais ;
 - le sous-titre du logo ;
 - la chanson en vidéo ;
 - le nom des sites remerciés dans le générique.
+
+## Ce qui n'est pas vérifié
+
+Le patch n'a pas été joué en entier. Des contrôles automatiques ont vérifié les codes du moteur, la longueur des lignes et l'installation, et seul le début de l'histoire a défilé en jeu. Il peut donc rester des erreurs, des phrases maladroites ou un blocage. Si tu en trouves, ouvre une [Issue](../../issues) avec une capture d'écran, et cache ce qui dévoile l'histoire.
+
+## Comment ça marche
+
+L'installateur lit ton `nscript.dat`, vérifie que c'est bien celui de la version 1.01, en garde une copie (`nscript.dat.japonais`), puis reconstruit le script français. `patch.dat` ne contient que le texte français et des renvois vers ton propre fichier, donc aucun texte japonais du jeu. Trois polices sont ajoutées pour dessiner les accents. Le choix de police du menu est donc retiré : une autre police n'afficherait pas les accents.
+
+Les 54 images traduites sont ajoutées à la fin de `arc.nsa`, sans toucher aux images d'origine ; seul l'index du début change, et sa copie est gardée dans `arc.nsa.index.japonais`. `Desinstaller.bat` remet tout comme avant.
+
+Pour mettre à jour une ancienne version du patch, lance simplement le nouvel `Installer.bat`.
+
+La traduction a été faite du japonais au français avec l'aide de Claude (Anthropic).
 
 ## Crédits et licences
 
